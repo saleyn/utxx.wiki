@@ -26,7 +26,9 @@ fun   := ${ string() } | $env{ string() }
 * Strings in SCON format can be included in single or double quotes.
 * Dollar sign inside strings must be escaped (\$).
 * SCON configuration can contain the following dynamically
-  evaluated functions: ``${...}``, ``$date{}``, ``$path{}``:
+  evaluated functions: ``${...}``, ``$date{}``, ``$path{}``
+* SCON grammer allows for the ``$include{}`` directive to include other
+  SCON files at "almost" infinite depth.
 
 #### Functions
 * ``${...}`` or ``$env{...}`` - return the given environment variable. A special
