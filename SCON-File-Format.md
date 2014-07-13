@@ -10,12 +10,15 @@ pair  := key
        | key   value
        | key = value
 key   := string()
-       | $include
+       | inc
        | fun
 value := string()
        | integer()
        | float()
        | boolean()
+inc   := $include string()
+       | $include { string() }
+       | $include string() { root = string() }
 fun   := ${ string() } | $env{ string() }
        | $date{}
        | $path{}
