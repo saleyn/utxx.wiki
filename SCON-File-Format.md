@@ -22,9 +22,11 @@ fun   := ${ string() } | $env{ string() }
 * Strings in SCON format can be included in single or double quotes.
 * Dollar sign inside strings must be escaped (\$).
 * SCON configuration can contain the following dynamically
-  evaluated expressions: ``${...}``, ``$date{}``, ``$path{}``:
-* Environment variables included in "${...}" or "$env{...}". A special
-   "EXEPATH" variable returns the path of the currently running executable.
+  evaluated functions: ``${...}``, ``$date{}``, ``$path{}``:
+
+#### Functions
+* ``${...}`` or ``$env{...}`` - return the given environment variable. A special
+   ``${EXEPATH}`` variable returns the path of the currently running executable.
 ```
 config {
     key1 = ${HOME}
@@ -32,10 +34,10 @@ config {
     key3 = "${EXEPATH}"
 }
 ```
-* Date function takes may contain formatting options acceptable by
-strftime(3). The function may additionally take two options:
-    - 'now' in the format: "YYYY-mm-dd HH:MM:SS"
-    - utc: true | false
+* ``$date{}`` - return the date. This function may contain formatting options acceptable by
+[strftime(3)](http://www.cplusplus.com/reference/ctime/strftime/). The function may additionally take two options:
+    - now="YYYY-mm-dd HH:MM:SS"
+    - utc=true | false
 ```
 config {
     key3 = $date{'%Y%m%d-%H:%M:%S', utc=true}
@@ -45,10 +47,10 @@ config {
 }
 ```
 
-* Path function takes a path that may begin with "~" and may
-contain date/time formatting options just like the $date{} function:
-    - 'now' in the format: "YYYY-mm-dd HH:MM:SS"
-    - utc: true | false
+* ``$path{}`` - return formatted file path. It takes a path that may begin with "~" and may
+contain environment variables, date/time formatting options just like the $date{} function:
+    - now="YYYY-mm-dd HH:MM:SS"
+    - utc=true | false
 ```
 config {
     key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
