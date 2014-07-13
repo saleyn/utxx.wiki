@@ -1,11 +1,10 @@
 ## SCON grammar
 ```
-tree  := pairs
-pairs := pair
-       | pair   pairs
-       | pair , pairs
-       | pair { pairs }   pairs
-       | pair { pair  } , pairs
+nodes := node
+       | node   nodes
+       | node , nodes
+node  := pair
+       | pair { nodes }
 pair  := key
        | key   value
        | key = value
