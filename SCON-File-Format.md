@@ -108,3 +108,19 @@ test {
   $include "filename" { root = "path.to.root.node" }
 }
 ```
+## Using SCON format in C++
+```
+#include <utxx/variant_tree.hpp>
+#include <utxx/variant_tree_parser.hpp>
+
+utxx::config_tree cfg;
+utxx::read_config("/path/to/file.config", cfg);
+```
+The example above reads ``"/path/to/file.config"`` and parses it into the configuration object ``cfg``. Note that the parser identifies the format of the file by its extension, and can understand the SCON (``"*.scon|*.config|*.conf|*.cfg"``), XML (``"*.xml"``), and INI (``"*.ini"``) file formats. ``utxx::config_tree`` class is derived from ``boost::property_tree``, so the XML and INI parsing is natively done by that implementation.
+
+You can also construct the tree from a stream:
+```
+std::stringstream s; s << "config { key = 'value' }\n";
+utxx::config_tree cfg;
+utxx::read_config(s, cfg, utxx::FORMAT_SCON);
+```
