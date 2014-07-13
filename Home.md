@@ -2,4 +2,4 @@
 
 The following list is incomplete and includes only references to documented wiki pages:
 
-* [SCON File Format](/utxx/wiki/SCON-File-Format)
+* [SCON File Format](/saleyn/utxx/wiki/SCON-File-Format)
