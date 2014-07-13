@@ -1,0 +1,106 @@
+## SCON grammar
+```
+tree  := pair
+       | pair { pairs }
+pair  := key
+       | key value
+       | key = value
+pairs := pair
+       | pair , pairs
+key   := string()
+       | $include
+       | fun
+value := string()
+       | integer()
+       | float()
+       | boolean()
+fun   := ${ string() } | $env{ string() }
+       | $date{}
+       | $path{}
+```
+* Comments in SCON begin with "\#".
+* Strings in SCON format can be included in single or double quotes.
+* Dollar sign inside strings must be escaped (\$).
+* SCON configuration can contain the following dynamically
+  evaluated expressions: ``${...}``, ``$date{}``, ``$path{}``:
+* Environment variables included in "${...}" or "$env{...}". A special
+   "EXEPATH" variable returns the path of the currently running executable.
+```
+config {
+    key1 = ${HOME}
+    key2 = "${A} $env{B} ${C}"
+    key3 = "${EXEPATH}"
+}
+```
+* Date function takes may contain formatting options acceptable by
+strftime(3). The function may additionally take two options:
+    - 'now' in the format: "YYYY-mm-dd HH:MM:SS"
+    - utc: true | false
+```
+config {
+    key3 = $date{'%Y%m%d-%H:%M:%S', utc=true}
+    key4 = $date{'%Y%m%d', now="2014-12-01 23:55:13"}
+    key5 = "Time is: $date{'%Y%m%d-%H:%M:%S'}"
+    key6 = "Home is: ${HOME}. Time is: $date{'%Y%m%d-%H:%M:%S at ${HOME}'}"
+}
+```
+
+* Path function takes a path that may begin with "~" and may
+contain date/time formatting options just like the $date{} function:
+    - 'now' in the format: "YYYY-mm-dd HH:MM:SS"
+    - utc: true | false
+```
+config {
+    key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
+    key8  = $path{'${HOME}/var/config-%Y%m%d.log', now="2014-12-01 23:55:13"}
+    key9  = "$path{~/tmp/temp%H:%M:%S.log}"
+    key10 = "$path{'${EXEPATH}/tmp/temp%H:%M:%S.log'}"
+}
+```
+
+### Examples are shown below:
+```
+test {
+  key1 = "value1"            # This is a comment
+  key2 = true                # Supported value types: str | int | double | bool
+
+  key3   value3              # Equal sign is optional as well as double quotes
+                             #   (in the absence of double quotes the data type
+                             #    is inferred. Strings with spaces and special
+                             #    characters have to be double quoted)
+
+  key4 = 4, key5 = 5.0       # Key/value pairs can be separated by ','
+
+  key6 = test1,              # Keys don't have to be unique
+  key6 = test2,              # and before end of line keys can be comma-delimited
+
+  key7 {                     # Keys can have unlimited hierarchy of child nodes
+    key71 = true
+    key72 = value72 {
+      key721 = 100,
+      key722 = 1.0
+    }
+  }
+
+  key8{k1=1,k2=2}            # Some
+  key9=value9{k1=1,k2=2}     #      more
+  key9 value9{k1=1,k2=2}     #           examples
+
+  key10 value10 {            # Child nodes can have values (e.g. "address")
+    key101 = true            # Supported value types: str | int | double | bool
+    $include "name.conf"     # Supports inclusion of other files at any level
+  }
+
+  $include{file=name.conf,
+           root=/logger  }   # Include directive may specify that not the
+                             # whole file needs to be included, but only the
+                             # part matching the path
+
+  # Valid include syntax:
+
+  $include "filename"
+  $include="filename"
+  $include { "filename" }
+  $include "filename" { root = "path.to.root.node" }
+}
+```
