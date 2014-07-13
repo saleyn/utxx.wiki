@@ -1,12 +1,14 @@
 ## SCON grammar
 ```
-tree  := pair
-       | pair { pairs }
-pair  := key
-       | key value
-       | key = value
+tree  := pairs
 pairs := pair
+       | pair   pairs
        | pair , pairs
+       | pair { pairs }   pairs
+       | pair { pair  } , pairs
+pair  := key
+       | key   value
+       | key = value
 key   := string()
        | $include
        | fun
@@ -36,8 +38,8 @@ config {
 ```
 * ``$date{}`` - return the date. This function may contain formatting options acceptable by
 [strftime(3)](http://www.cplusplus.com/reference/ctime/strftime/). The function may additionally take two options:
-    - now="YYYY-mm-dd HH:MM:SS"
-    - utc=true | false
+    - ``now="YYYY-mm-dd HH:MM:SS"``
+    - ``utc=true | false``
 ```
 config {
     key3 = $date{'%Y%m%d-%H:%M:%S', utc=true}
@@ -49,8 +51,8 @@ config {
 
 * ``$path{}`` - return formatted file path. It takes a path that may begin with "~" and may
 contain environment variables, date/time formatting options just like the $date{} function:
-    - now="YYYY-mm-dd HH:MM:SS"
-    - utc=true | false
+    - ``now="YYYY-mm-dd HH:MM:SS"``
+    - ``utc=true | false``
 ```
 config {
     key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
