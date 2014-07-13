@@ -1,4 +1,6 @@
 ## SCON grammar
+
+**S**imple **CON**figuration (SCON) format is defined by the following grammar:
 ```
 nodes := node
        | node   nodes
