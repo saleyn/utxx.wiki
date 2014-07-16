@@ -78,6 +78,9 @@ test {
                              #    is inferred. Strings with spaces and special
                              #    characters have to be double quoted)
 
+  key3a = "begin here" \     # Multiline strings can be wrapped with a slash
+          "end here"
+  
   key4 = 4, key5 = 5.0       # Key/value pairs can be separated by ','
 
   key6 = test1,              # Keys don't have to be unique
