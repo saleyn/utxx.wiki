@@ -48,7 +48,7 @@ is semantically equivalent to:
 #include <utxx/enumx.hpp>
 
 UTXX_DEFINE_ENUMX
-(MyEnum, -1
+(MyEnum, -1,
     (ValueA, 32)
     (ValueB, 52)
     (ValueC)
