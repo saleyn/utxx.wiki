@@ -31,8 +31,8 @@ fun   := ${ string() } | $env{ string() }
 * SCON grammer allows for the ``$include{}`` directive to include other
   SCON files at "almost" infinite depth.
 * Ignore macros in the form ``{{...}}``. This feature allows to perform
-  macro substitutions in string in the post-parsing phase of a SCON file
-  using utxx::path::replace_macros() function.
+  macro substitutions in strings at the post-parsing phase using
+  explicit calls to the ``utxx::path::replace_macros()`` function.
   
 #### Functions
 * ``${...}`` or ``$env{...}`` - return the given environment variable. A special
