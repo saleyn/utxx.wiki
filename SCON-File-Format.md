@@ -27,10 +27,13 @@ fun   := ${ string() } | $env{ string() }
 * Strings in SCON format can be included in single or double quotes.
 * Dollar sign inside strings must be escaped (\$).
 * SCON configuration can contain the following dynamically
-  evaluated functions: ``${...}``, ``$date{}``, ``$path{}``
+  evaluated functions: ``${...}``, ``$date{}``, ``$path{}``.
 * SCON grammer allows for the ``$include{}`` directive to include other
   SCON files at "almost" infinite depth.
-
+* Ignore macros in the form ``{{...}}``. This feature allows to perform
+  macro substitutions in string in the post-parsing phase of a SCON file
+  using utxx::path::replace_macros() function.
+  
 #### Functions
 * ``${...}`` or ``$env{...}`` - return the given environment variable. A special
    ``${EXEPATH}`` variable returns the path of the currently running executable.
@@ -64,6 +67,7 @@ config {
     key8  = $path{'${HOME}/var/config-%Y%m%d.log', now="2014-12-01 23:55:13"}
     key9  = "$path{~/tmp/temp%H:%M:%S.log}"
     key10 = "$path{'${EXEPATH}/tmp/temp%H:%M:%S.log'}"
+    key11 = "$path{~/tmp/{{instance}}.log.%Y%m%d}"   # {{instance}} will be left verbatim
 }
 ```
 
