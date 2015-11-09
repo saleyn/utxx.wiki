@@ -2,23 +2,27 @@
 
 ###Reflectable Simple Enum###
 
-The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through a ``UTXX_DEFINE_ENUM`` macro that defines meta information on an enumerator through use of C++ preprocessor.
+The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMX`` macros that define meta information on an enumerator through the use of C++ preprocessor.
 
-``UTXX_DEFINE_ENUM(SomeEnum, A, B, C);``
+``UTXX_ENUM(SomeEnum, char, A, B, C);``
 
 is semantically equivalent to:
 
-``enum class SomeEnum : int {UNDEFINED, A, B, C};``
+``enum class SomeEnum : char {UNDEFINED, A, B, C};``
 
 **Limitation:**
-> Enumerations cannot have values assigned to them with '=' operator in the definition body of the macro. ``UTXX_DEFINE_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but ``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.  If you need enumerations with assigned values, use ``UTXX_DEFINE_ENUMX`` macro documented in the next section below.
+> Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
+operator in the definition body of the macro. If you require value assignments, use
+``UTXX_ENUMX`` macro documented in the next section below.
+``UTXX_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but
+``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.
 
 **Example:**
 ```c++
 #include <utxx/enum.hpp>
 
-UTXX_DEFINE_ENUM
-(MyEnum,
+UTXX_ENUM
+(MyEnum, int,
     ValueA,
     ValueB,
     ValueC
@@ -37,11 +41,11 @@ MyEnum::for_each([](MyEnum a)
 
 ###Reflectable Enum With Assigned Values###
 
-In addition to the ``UTXX_DEFINE_ENUM`` the utxx library provides a ``UTXX_DEFINED_ENUMX``
+In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMX``
 macro in the ``utxx/enumx.hpp`` header file.  This macro allows to define a reflectable
 enum that has custom values assigned to its members:
 
-``UTXX_DEFINE_ENUMX(SomeEnum, ' ', (A, 'x') (B, 'y') (C));``
+``UTXX_DEFINE_ENUMX(SomeEnum, char, ' ', (A, 'x') (B, 'y') (C));``
 
 is semantically equivalent to:
 
@@ -51,8 +55,8 @@ is semantically equivalent to:
 ```c++
 #include <utxx/enumx.hpp>
 
-UTXX_DEFINE_ENUMX
-(MyEnum, -1,
+UTXX_ENUMX
+(MyEnum, char, -1,
     (ValueA, 32)
     (ValueB, 52)
     (ValueC)
@@ -84,8 +88,8 @@ is semantically equivalent to:
 ```c++
 #include <utxx/enum_flags.hpp>
 
-UTXX_DEFINE_FLAGS
-(MyFlags,
+UTXX_ENUM_FLAGS
+(MyFlags, int,
     Orange,
     Apple,
     Banana
