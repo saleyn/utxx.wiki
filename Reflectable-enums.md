@@ -45,7 +45,7 @@ In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMX``
 macro in the ``utxx/enumx.hpp`` header file.  This macro allows to define a reflectable
 enum that has custom values assigned to its members:
 
-``UTXX_DEFINE_ENUMX(SomeEnum, char, ' ', (A, 'x') (B, 'y') (C));``
+``UTXX_ENUMX(SomeEnum, char, ' ', (A, 'x') (B, 'y') (C));``
 
 is semantically equivalent to:
 
