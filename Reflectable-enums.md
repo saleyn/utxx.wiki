@@ -78,7 +78,7 @@ MyEnum::for_each([](MyEnum a)
 
 Similarly to definition of reflectable enums, the utxx library has a macro for defining reflectable enumerated flags.  The header file defining that macro is ``utxx/enum_flags.hpp``.
 
-``UTXX_DEFINE_FLAGS(MyFlags, Orange, Apple, Banana);``
+``UTXX_ENUM_FLAGS(MyFlags, Orange, Apple, Banana);``
 
 is semantically equivalent to:
 
