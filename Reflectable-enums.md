@@ -56,7 +56,7 @@ is semantically equivalent to:
 #include <utxx/enumx.hpp>
 
 UTXX_ENUMX
-(MyEnum, char, -1,
+(MyEnum, int8_t, -1,
     (ValueA, 32)
     (ValueB, 52)
     (ValueC)
