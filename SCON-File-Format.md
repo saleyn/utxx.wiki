@@ -70,6 +70,10 @@ config {
     key11 = "$path{~/tmp/{{instance}}.log.%Y%m%d}"   # {{instance}} will be left verbatim
 }
 ```
+* ``$include{}`` - include a SCON file at the current location of the configuration tree.
+The file is searched either relative to the current working directory, or the directory of
+the file that calls the ``$include{}`` macro or is resolved using a special resolver
+function given to the parser.
 
 ### Examples are shown below:
 ```
