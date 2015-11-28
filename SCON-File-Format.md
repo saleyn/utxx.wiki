@@ -73,10 +73,12 @@ contain environment variables, date/time formatting options just like the $date{
 * ``$include{}`` - include a SCON file at the current location of the configuration tree.
 The file is searched either relative to the current working directory, or the directory of
 the file that calls the ``$include{}`` macro or is resolved using a special resolver
-function given to the parser.
+function given to the parser.  If a ``root`` node is specified in the include setting, then
+just a subtree portion of the given file will be included belonging to the given root child node.
 ```
     config {
-        $include "logger.config"
+        $include "base.config"                       # The whole tree of base.config in included here
+        $include "other.config" { root = "logger" }  # The "logger" section of other.config is included here
     }
 ```
 ### Examples are shown below:
