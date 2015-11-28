@@ -38,23 +38,23 @@ fun   := ${ string() } | $env{ string() }
 * ``${...}`` or ``$env{...}`` - return the given environment variable. A special
    ``${EXEPATH}`` variable returns the path of the currently running executable.
 ```
-config {
-    key1 = ${HOME}
-    key2 = "${A} $env{B} ${C}"
-    key3 = "${EXEPATH}"
-}
+    config {
+        key1 = ${HOME}
+        key2 = "${A} $env{B} ${C}"
+        key3 = "${EXEPATH}"
+    }
 ```
 * ``$date{}`` - return the date. This function may contain formatting options acceptable by
 [strftime(3)](http://www.cplusplus.com/reference/ctime/strftime/). The function may additionally take two options:
     - ``now="YYYY-mm-dd HH:MM:SS"``
     - ``utc=true | false``
 ```
-config {
-    key3 = $date{'%Y%m%d-%H:%M:%S', utc=true}
-    key4 = $date{'%Y%m%d', now="2014-12-01 23:55:13"}
-    key5 = "Time is: $date{'%Y%m%d-%H:%M:%S'}"
-    key6 = "Home is: ${HOME}. Time is: $date{'%Y%m%d-%H:%M:%S at ${HOME}'}"
-}
+    config {
+        key3 = $date{'%Y%m%d-%H:%M:%S', utc=true}
+        key4 = $date{'%Y%m%d', now="2014-12-01 23:55:13"}
+        key5 = "Time is: $date{'%Y%m%d-%H:%M:%S'}"
+        key6 = "Home is: ${HOME}. Time is: $date{'%Y%m%d-%H:%M:%S at ${HOME}'}"
+    }
 ```
 
 * ``$path{}`` - return formatted file path. It takes a path that may begin with "~" and may
@@ -62,19 +62,23 @@ contain environment variables, date/time formatting options just like the $date{
     - ``now="YYYY-mm-dd HH:MM:SS"``
     - ``utc=true | false``
 ```
-config {
-    key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
-    key8  = $path{'${HOME}/var/config-%Y%m%d.log', now="2014-12-01 23:55:13"}
-    key9  = "$path{~/tmp/temp%H:%M:%S.log}"
-    key10 = "$path{'${EXEPATH}/tmp/temp%H:%M:%S.log'}"
-    key11 = "$path{~/tmp/{{instance}}.log.%Y%m%d}"   # {{instance}} will be left verbatim
-}
+    config {
+        key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
+        key8  = $path{'${HOME}/var/config-%Y%m%d.log', now="2014-12-01 23:55:13"}
+        key9  = "$path{~/tmp/temp%H:%M:%S.log}"
+        key10 = "$path{'${EXEPATH}/tmp/temp%H:%M:%S.log'}"
+        key11 = "$path{~/tmp/{{instance}}.log.%Y%m%d}"   # {{instance}} will be left verbatim
+    }
 ```
 * ``$include{}`` - include a SCON file at the current location of the configuration tree.
 The file is searched either relative to the current working directory, or the directory of
 the file that calls the ``$include{}`` macro or is resolved using a special resolver
 function given to the parser.
-
+```
+    config {
+        $include "logger.config"
+    }
+```
 ### Examples are shown below:
 ```
 test {
