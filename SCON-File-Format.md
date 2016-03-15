@@ -63,11 +63,11 @@ contain environment variables, date/time formatting options just like the $date{
     - ``utc=true | false``
 ```
     config {
-        key7  = $path{/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
+        key7  = $path{'/var/log/%Y%m%d-%H%M%S-mqt.log', utc=true}
         key8  = $path{'${HOME}/var/config-%Y%m%d.log', now="2014-12-01 23:55:13"}
-        key9  = "$path{~/tmp/temp%H:%M:%S.log}"
+        key9  = "$path{'~/tmp/temp%H:%M:%S.log'}"
         key10 = "$path{'${EXEPATH}/tmp/temp%H:%M:%S.log'}"
-        key11 = "$path{~/tmp/{{instance}}.log.%Y%m%d}"   # {{instance}} will be left verbatim
+        key11 = "$path{'~/tmp/{{instance}}.log.%Y%m%d'}"   # {{instance}} will be left verbatim
     }
 ```
 * ``$include{}`` - include a SCON file at the current location of the configuration tree.
