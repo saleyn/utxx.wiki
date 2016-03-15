@@ -84,7 +84,7 @@ just a subtree portion of the given file will be included belonging to the given
 ### Examples are shown below:
 ```
 test {
-  key1 = "value1"            # This is a comment
+  key1 = "value1"            # Line comments start with a hash sign
   key2 = true                # Supported value types: str | int | double | bool
 
   key3   value3              # Equal sign is optional as well as double quotes
