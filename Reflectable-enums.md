@@ -41,8 +41,19 @@ MyEnum::for_each([](MyEnum a)
 
 ###Reflectable Simple Enum With Initial Value###
 
-``UTXX_ENUMI(SomeEnum, char, -1, A, B, C);``
+``UTXX_ENUMI(EnumType, StorageType, InitValue, ...)``
 
+In contrast to `UTXX_ENUM()`, this macro allows to define `InitValue` for the
+`UNDEFINED` enum member.
+
+```c++
+UTXX_ENUMI
+(SomeEnum, char, -1,
+  A,
+  B,
+  C
+);
+```
 is semantically equivalent to:
 
 ``enum class SomeEnum : char {UNDEFINED = -1, A, B, C};``
