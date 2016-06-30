@@ -39,6 +39,14 @@ MyEnum::for_each([](MyEnum a)
 { std::cout << "Value: " << a << std::endl; return true; });
 ```
 
+###Reflectable Simple Enum With Initial Value###
+
+``UTXX_ENUMI(SomeEnum, char, -1, A, B, C);``
+
+is semantically equivalent to:
+
+``enum class SomeEnum : char {UNDEFINED = -1, A, B, C};``
+
 ###Reflectable Enum With Assigned Values###
 
 In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMX``
