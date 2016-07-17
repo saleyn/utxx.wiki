@@ -2,7 +2,7 @@
 
 ###Reflectable Simple Enum###
 
-The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMX`` macros that define meta information on an enumerator through the use of C++ preprocessor.
+The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMV`` macros that define meta information on an enumerator through the use of C++ preprocessor.
 
 ``UTXX_ENUM(SomeEnum, char, A, B, C);``
 
@@ -13,7 +13,7 @@ is semantically equivalent to:
 **Limitation:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
 operator in the definition body of the macro. If you require value assignments, use
-``UTXX_ENUMX`` macro documented in the next section below.
+``UTXX_ENUMV`` macro documented in the next section below.
 ``UTXX_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but
 ``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.
 > * The number of items in the enumerator cannot exceed 64. This is a limitation of the
@@ -87,11 +87,11 @@ std::cout << "Value: " << v.value()     << std::endl;    // Out: Fuji
 
 ###Reflectable Enum With Assigned Values###
 
-In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMX``
-macro in the ``utxx/enumx.hpp`` header file.  This macro allows to define a reflectable
+In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMV``
+macro in the ``utxx/enumv.hpp`` header file.  This macro allows to define a reflectable
 enum that has custom values assigned to its members:
 
-``UTXX_ENUMX(SomeEnum, char, ' ', (A, 'x', "Apple") (B, 'y') (C));``
+``UTXX_ENUMV(SomeEnum, char, ' ', (A, 'x', "Apple") (B, 'y') (C));``
 
 is semantically equivalent to:
 
@@ -99,9 +99,9 @@ is semantically equivalent to:
 
 **Example:**
 ```c++
-#include <utxx/enumx.hpp>
+#include <utxx/enumv.hpp>
 
-UTXX_ENUMX(MyEnum,
+UTXX_ENUMV(MyEnum,
    char,                // This is enum storage type
    ' ',                 // This is an "UNDEFINED" value
    (Apple, 'x', "Fuji") // Item with a value and with name string "Fuji"
