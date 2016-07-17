@@ -11,11 +11,13 @@ is semantically equivalent to:
 ``enum class SomeEnum : char {UNDEFINED, A, B, C};``
 
 **Limitation:**
-> Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
+> * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
 operator in the definition body of the macro. If you require value assignments, use
 ``UTXX_ENUMX`` macro documented in the next section below.
 ``UTXX_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but
 ``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.
+> * The number of items in the enumerator cannot exceed 64. This is a limitation of the
+BOOST preprocessor macros.
 
 **Example:**
 ```c++
@@ -39,24 +41,49 @@ MyEnum::for_each([](MyEnum a)
 { std::cout << "Value: " << a << std::endl; return true; });
 ```
 
-###Reflectable Simple Enum With Initial Value###
+###Reflectable Simple Enum With Custom Symbolic Values###
 
-``UTXX_ENUMI(EnumType, StorageType, InitValue, ...)``
+``UTXX_ENUMZ(EnumType, StorageType, UndefinedItemName, InitValue, ...)``
 
-In contrast to `UTXX_ENUM()`, this macro allows to define `InitValue` for the
-`UNDEFINED` enum member.
+In contrast to `UTXX_ENUM()`, this macro allows to define the verbatim name
+of the `UNDEFINED` member and the `InitValue` value for it.
+
+Additionally, it optionally allows to define symbolic values of the enum
+members:
 
 ```c++
-UTXX_ENUMI
-(SomeEnum, char, -1,
-  A,
-  B,
-  C
+UTXX_ENUMZ(MyEnumT,
+   char,           // This is enum storage type
+   UNDEFINED,      // The "name" of the first (i.e. "undefined") item
+   -1,             // "initial" enum value for "UNDEFINED" value
+
+   (Apple, "Gala") // An item can optionally have an associated string value
+   (Pear)          // String value defaults to item's name (i.e. "Pear")
+   (Grape, "Fuji")
 );
 ```
 is semantically equivalent to:
 
-``enum class SomeEnum : char {UNDEFINED = -1, A, B, C};``
+``enum class MyEnumT : char {UNDEFINED = -1, A, B, C};``
+
+Note that a symbolic value is NOT the member's value, but a
+description that may be obtained by calling the `value()` method.
+The member's actual enum value is the starting value of this
+enum type plus the position of item in the list.
+
+The `value()` of a member defaults to its symbolic name. 
+```
+MyEnumT v = MyEnumT::from_name("Apple");
+std::cout << "Value: " << v.name()      << std::endl;    // Out: Apple
+std::cout << "Value: " << v.value()     << std::endl;    // Out: Gala
+std::cout << "Value: " << v.code()      << std::endl;    // Out: 0
+std::cout << "Value: " << int(v)        << std::endl;    // Out: 0
+std::cout << "Value: " << v.to_string() << std::endl;    // Out: Gala
+std::cout << "Value: " << v             << std::endl;    // Out: Gala
+v = MyEnumT::from_string("Fuji");
+std::cout << "Value: " << v.name()      << std::endl;    // Out: Grape
+std::cout << "Value: " << v.value()     << std::endl;    // Out: Fuji
+```
 
 ###Reflectable Enum With Assigned Values###
 
@@ -64,7 +91,7 @@ In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMX``
 macro in the ``utxx/enumx.hpp`` header file.  This macro allows to define a reflectable
 enum that has custom values assigned to its members:
 
-``UTXX_ENUMX(SomeEnum, char, ' ', (A, 'x') (B, 'y') (C));``
+``UTXX_ENUMX(SomeEnum, char, ' ', (A, 'x', "Apple") (B, 'y') (C));``
 
 is semantically equivalent to:
 
@@ -74,19 +101,18 @@ is semantically equivalent to:
 ```c++
 #include <utxx/enumx.hpp>
 
-UTXX_ENUMX
-(MyEnum, int8_t, -1,
-    (ValueA, 32)
-    (ValueB, 52)
-    (ValueC)
-    (ValueD, 60)
+UTXX_ENUMX(MyEnum,
+   char,                // This is enum storage type
+   ' ',                 // This is an "UNDEFINED" value
+   (Apple, 'x', "Fuji") // Item with a value and with name string "Fuji"
+   (Pear,  'y')         // Item with value 'y' (name defaults to "Pear")
+   (Grape)              // Grape's value will be equal to 'y'+1
 );
-
 std::cout << MyEnum() << std::endl;      // Prints: UNDEFINED
 
-MyEnum val = MyEnum::ValueA;
-std::cout << "EnumValue:  " << val << std::endl;
-std::cout << "FromString: " << MyEnum::from_string("ValueB") << std::endl;
+MyEnum val = MyEnum::Apple;
+std::cout << "Val: " << val << std::endl;                         // Prints: Fuji
+std::cout << "Val: " << MyEnum::from_string("Pear") << std::endl; // Prints: Pear
 
 // Iterate over all enum values of MyEnum:
 MyEnum::for_each([](MyEnum a)
@@ -102,6 +128,18 @@ Similarly to definition of reflectable enums, the utxx library has a macro for d
 is semantically equivalent to:
 
 ``enum class SomeEnum : size_t {NONE=0, Orange=1, Apple=2, Banana=4};``
+
+A more advanced version of the macro allows to customize the name of the
+empty member (which defaults to NONE in ``UTXX_ENUM_FLAGS``), as well as
+assign symbolic values to each member:
+
+``UTXX_ENUM_FLAGZ(FlagsName, Type, EmptyMemberName, SequenceOfMembers);``
+
+where ``SequenceOfMembers`` is a sequence of tuples with up to two members
+each, in the form:
+
+* (MemberName)
+* (MemberName, MemberValueString)
 
 **Example:**
 ```c++
@@ -122,4 +160,19 @@ cout << "HasApple : " << flags.has(MyFlags::Apple)  << endl;                    
 cout << "HasBanana: " << flags.has(MyFlags::Banana) << endl;                    // HasBanana: 0
 cout << "HasAll   : " << flags.has_all(MyFlags::Apple|MyFlags::Banana) << endl; // HasAll   : 0
 cout << "FromStr  : " << MyFlags::from_string("Apple | Banana") << endl;        // FromStr  : Apple|Banana
+
+UTXX_ENUM_FLAGZ
+(MyEnumT, char, Nil,
+    (Apple,  "A")   // Flags can optionally have string value.
+    (Pear,  "PP")
+    (Grape)         // String value defaults to "Grape"
+    (Orange)
+);
+
+MyEnumT val = MyEnumT::from_string("PP|Orange");
+std::cout << "Value: " << val.to_string() << std::endl;  // Prints: PP|Orange
+std::cout << "Value: " << val.names()     << std::endl;  // Prints: Pear|Orange
+std::cout << "Value: " << val.values()    << std::endl;  // Prints: PP|Orange
+std::cout << "Value: " << val             << std::endl;  // Prints: Pear|Orange
+
 ```
