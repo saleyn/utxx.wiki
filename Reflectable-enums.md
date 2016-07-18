@@ -123,11 +123,11 @@ MyEnum::for_each([](MyEnum a)
 
 Similarly to definition of reflectable enums, the utxx library has a macro for defining reflectable enumerated flags.  The header file defining that macro is ``utxx/enum_flags.hpp``.
 
-``UTXX_ENUM_FLAGS(MyFlags, Orange, Apple, Banana);``
+``UTXX_ENUM_FLAGS(MyFlags, Type, Orange, Apple, Banana);``
 
 is semantically equivalent to:
 
-``enum class SomeEnum : size_t {NONE=0, Orange=1, Apple=2, Banana=4};``
+``enum class SomeEnum : Type {NONE=0, Orange=1, Apple=2, Banana=4};``
 
 A more advanced version of the macro allows to customize the name of the
 empty member (which defaults to NONE in ``UTXX_ENUM_FLAGS``), as well as
