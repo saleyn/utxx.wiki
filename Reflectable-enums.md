@@ -4,11 +4,18 @@
 
 The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMV`` macros that define meta information on an enumerator through the use of C++ preprocessor.
 
-``UTXX_ENUM(SomeEnum, char, A, B, C);``
+``UTXX_ENUM(SomeEnum, Type, A, B, C);``
 
 is semantically equivalent to:
 
-``enum class SomeEnum : char {UNDEFINED, A, B, C};``
+``enum class SomeEnum : Type {UNDEFINED = 0, A, B, C};``
+
+It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
+The `Type` parameter accepts one of three forms:
+
+* `Type` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
+* `(Type, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
+* `(Type, UndefinedName, InitValue)`
 
 **Limitation:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
@@ -23,6 +30,7 @@ BOOST preprocessor macros.
 ```c++
 #include <utxx/enum.hpp>
 
+// enum MyEnum : int { UNDEFINED = 0, ValueA, ValueB, ValueC }
 UTXX_ENUM
 (MyEnum, int,
     ValueA,
@@ -39,6 +47,24 @@ std::cout << "FromString: " << MyEnum::from_string("ValueB") << std::endl;
 // Iterate over all enum values of MyEnum:
 MyEnum::for_each([](MyEnum a)
 { std::cout << "Value: " << a << std::endl; return true; });
+```
+Also:
+```
+// enum MyEnum2 : int { UNDEFINED = -1, ValueA, ValueB, ValueC }
+UTXX_ENUM
+(MyEnum2, (int, -1),
+    ValueA,
+    ValueB,
+    ValueC
+);
+
+// enum MyEnum3 : int { Nil = -1, ValueA, ValueB, ValueC }
+UTXX_ENUM
+(MyEnum3, (int, Nil, -1),
+    ValueA,
+    ValueB,
+    ValueC
+);
 ```
 
 ###Reflectable Simple Enum With Custom Symbolic Values###
