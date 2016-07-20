@@ -13,9 +13,9 @@ is semantically equivalent to:
 It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
 The `Type` parameter accepts one of three forms:
 
-* `Type` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
-* `(Type, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
-* `(Type, UndefinedName, InitValue)`
+* `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
+* `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
+* `(ValueType, UndefinedName, InitValue)`
 
 **Limitation:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
@@ -69,20 +69,24 @@ UTXX_ENUM
 
 ###Reflectable Simple Enum With Custom Symbolic Values###
 
-``UTXX_ENUMZ(EnumType, StorageType, UndefinedItemName, InitValue, ...)``
+``UTXX_ENUMZ(EnumType, Type, ...)``
 
-In contrast to `UTXX_ENUM()`, this macro allows to define the verbatim name
-of the `UNDEFINED` member and the `InitValue` value for it.
+Like `UTXX_ENUM()`, this macro allows to define the verbatim name
+of the `UNDEFINED` member and the `InitValue` value for it:
+
+* `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
+* `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
+* `(ValueType, UndefinedName, InitValue)`
 
 Additionally, it optionally allows to define symbolic values of the enum
 members:
 
 ```c++
 UTXX_ENUMZ(MyEnumT,
-   char,           // This is enum storage type
-   UNDEFINED,      // The "name" of the first (i.e. "undefined") item
-   -1,             // "initial" enum value for "UNDEFINED" value
-
+   (char,           // This is enum storage type
+    UNDEFINED,      // The "name" of the first (i.e. "undefined") item
+    -1,             // "initial" enum value for "UNDEFINED" value
+   ),
    (Apple, "Gala") // An item can optionally have an associated string value
    (Pear)          // String value defaults to item's name (i.e. "Pear")
    (Grape, "Fuji")
