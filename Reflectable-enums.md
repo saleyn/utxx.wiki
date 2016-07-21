@@ -69,19 +69,18 @@ UTXX_ENUM
 
 ###Reflectable Simple Enum With Custom Symbolic Values###
 
-``UTXX_ENUMZ(EnumType, Type, ...)``
+``UTXX_ENUM(EnumType, Type, ...)``
 
-Like `UTXX_ENUM()`, this macro allows to define the verbatim name
-of the `UNDEFINED` member and the `InitValue` value for it:
+The variadic arguments of enum members given to this macro can be in one of two forms
+each enumerating one or two element tuples:
+* Comma-delimitted members. E.g.: `A, B, (C, "c"), D`
+* Sequence of one or two-element tuples. E.g.: `(A) (B) (C, "c"), (D)`
 
-* `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
-* `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
-* `(ValueType, UndefinedName, InitValue)`
-
-Additionally, it optionally allows to define symbolic values of the enum
-members:
+When a member is a two-element tuple, the second value of the tuple defines the
+symbolic value of the enum member:
 
 ```c++
+// Variadic definition of members:
 UTXX_ENUMZ(MyEnumT,
    (char,           // This is enum storage type
     UNDEFINED,      // The "name" of the first (i.e. "undefined") item
@@ -91,8 +90,19 @@ UTXX_ENUMZ(MyEnumT,
    (Pear)          // String value defaults to item's name (i.e. "Pear")
    (Grape, "Fuji")
 );
+
+// Sequence definition of members:
+UTXX_ENUMZ(MyEnumT,
+   (char,           // This is enum storage type
+    UNDEFINED,      // The "name" of the first (i.e. "undefined") item
+    -1,             // "initial" enum value for "UNDEFINED" value
+   ),
+   (Apple, "Gala"), // An item can optionally have an associated string value
+   Pear,            // String value defaults to item's name (i.e. "Pear")
+   (Grape, "Fuji")
+);
 ```
-is semantically equivalent to:
+Both forms are semantically equivalent to:
 
 ``enum class MyEnumT : char {UNDEFINED = -1, A, B, C};``
 
