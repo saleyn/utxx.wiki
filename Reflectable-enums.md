@@ -81,7 +81,7 @@ symbolic value of the enum member:
 
 ```c++
 // Variadic definition of members:
-UTXX_ENUMZ(MyEnumT,
+UTXX_ENUM(MyEnumT,
    (char,           // This is enum storage type
     UNDEFINED,      // The "name" of the first (i.e. "undefined") item
     -1,             // "initial" enum value for "UNDEFINED" value
@@ -92,7 +92,7 @@ UTXX_ENUMZ(MyEnumT,
 );
 
 // Sequence definition of members:
-UTXX_ENUMZ(MyEnumT,
+UTXX_ENUM(MyEnumT,
    (char,           // This is enum storage type
     UNDEFINED,      // The "name" of the first (i.e. "undefined") item
     -1,             // "initial" enum value for "UNDEFINED" value
