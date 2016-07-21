@@ -74,7 +74,7 @@ UTXX_ENUM
 The variadic arguments of enum members given to this macro can be in one of two forms
 each enumerating one or two element tuples:
 * Comma-delimitted members. E.g.: `A, B, (C, "c"), D`
-* Sequence of one or two-element tuples. E.g.: `(A) (B) (C, "c"), (D)`
+* Sequence of members. E.g.: `(A) (B) (C, "c"), (D)`
 
 When a member is a two-element tuple, the second value of the tuple defines the
 symbolic value of the enum member:
