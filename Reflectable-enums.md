@@ -131,19 +131,28 @@ In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMV``
 macro in the ``utxx/enumv.hpp`` header file.  This macro allows to define a reflectable
 enum that has custom values assigned to its members:
 
-``UTXX_ENUMV(SomeEnum, char, ' ', (A, 'x', "Apple") (B, 'y') (C));``
+``UTXX_ENUMV(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));``
 
 is semantically equivalent to:
 
 ``enum class SomeEnum : char {UNDEFINED = ' ', A = 'x', B = 'y', C};``
+
+It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
+The `Type` parameter accepts one of three forms:
+
+* `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
+* `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
+* `(ValueType, UndefinedName, InitValue)`
 
 **Example:**
 ```c++
 #include <utxx/enumv.hpp>
 
 UTXX_ENUMV(MyEnum,
-   char,                // This is enum storage type
-   ' ',                 // This is an "UNDEFINED" value
+   (char,               // This is enum storage type
+    Nil,                // The "name" of the first (i.e. "undefined") item is Nil
+    -1,                 // "initial" enum value for "UNDEFINED" value
+   ),
    (Apple, 'x', "Fuji") // Item with a value and with name string "Fuji"
    (Pear,  'y')         // Item with value 'y' (name defaults to "Pear")
    (Grape)              // Grape's value will be equal to 'y'+1
