@@ -17,13 +17,13 @@ The `Type` parameter accepts one of three forms:
 * `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
 * `(ValueType, UndefinedName, InitValue)`
 
-**Limitation:**
+**Limitations:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
 operator in the definition body of the macro. If you require value assignments, use
 ``UTXX_ENUMV`` macro documented in the next section below.
 ``UTXX_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but
 ``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.
-> * The number of items in the enumerator cannot exceed 64. This is a limitation of the
+> * The number of items in the enumerator cannot exceed 64. This is the limitation of the
 BOOST preprocessor macros.
 
 **Example:**
