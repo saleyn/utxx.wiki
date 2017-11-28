@@ -102,7 +102,7 @@ UTXX_ENUM(MyEnumT,
 ```
 Both forms are semantically equivalent to:
 
-``enum class MyEnumT : char {UNDEFINED = -1, A, B, C};``
+``enum class MyEnumT : char {UNDEFINED = -1, Apple, Pear, Grape};``
 
 Note that a symbolic value is NOT the member's value, but a
 description that may be obtained by calling the `value()` method.
