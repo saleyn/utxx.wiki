@@ -1,6 +1,6 @@
-##Reflectable Enums##
+### Reflectable Enums ##
 
-###Reflectable Enum###
+### Reflectable Enum ###
 
 The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMV`` macros that define meta information on an enumerator through the use of C++ preprocessor.
 
@@ -67,7 +67,7 @@ UTXX_ENUM
 );
 ```
 
-###Reflectable Enum With Custom Symbolic Values###
+### Reflectable Enum With Custom Symbolic Values ###
 
 ``UTXX_ENUM(EnumType, Type, ...)``
 
@@ -125,7 +125,7 @@ std::cout << "Value: " << v.name()      << std::endl;    // Out: Grape
 std::cout << "Value: " << v.value()     << std::endl;    // Out: Fuji
 ```
 
-###Reflectable Enum With Assigned Values###
+### Reflectable Enum With Assigned Values ###
 
 In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMV``
 macro in the ``utxx/enumv.hpp`` header file.  This macro allows to define a reflectable
@@ -168,7 +168,7 @@ MyEnum::for_each([](MyEnum a)
 { std::cout << "Value: " << a.to_string() << std::endl; return true; });
 ```
 
-###Reflectable Flags###
+### Reflectable Flags ###
 
 Similarly to definition of reflectable enums, the utxx library has a macro for defining reflectable enumerated flags.  The header file defining that macro is ``utxx/enum_flags.hpp``.
 
