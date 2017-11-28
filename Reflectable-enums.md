@@ -1,5 +1,3 @@
-### Reflectable Enums ##
-
 ### Reflectable Enum ###
 
 The library supports definition of enums that automatically define to/from string conversion function and allow streaming.  That support is provided through ``UTXX_ENUM`` and ``UTXX_ENUMV`` macros that define meta information on an enumerator through the use of C++ preprocessor.
