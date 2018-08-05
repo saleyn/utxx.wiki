@@ -78,7 +78,7 @@ The full configuration schema is defined in the [logger_options.xml](/saleyn/utx
 |sched-yield-us        |int |100  |Spill calling sched_yield() for this msec time before sleeping for wait-timeout-ms   |
 |silent-finish         |bool|false|When true logger doesn't write completion status to log at termination               |
 |handle-crash-signals  |bool|true |When true logger installs signal handlers (may contain one or more 'signals' nodes)  |
-|handle-crash-signals.signals|str |SIGABRT,SIGFPE,SIGILL,SIGSEGV,SIGTERM|Pipe/comma-delimitted list of signal handlers  |
+|handle-crash-signals.signals|str ||Pipe/comma-delimitted list of signal handlers (def: SIGABRT,SIGFPE,SIGILL,SIGSEGV,SIGTERM) |
 |block-signals         |bool|true |Block all signals by the logger's writing thread                                     |
 
 ## Disk File Backend Options ##
