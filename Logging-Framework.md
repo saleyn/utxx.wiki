@@ -42,7 +42,7 @@ UTXX_CLOG(ERROR, "main-loop") << "This is an error #" << 10 << " and bool "
 
 ## Log Options ##
 
-The following option may be configured inside the logger node:
+The following options may be configured inside the `logger` node:
 ```
 logger {
    ...
@@ -83,12 +83,35 @@ The full configuration schema is defined in the [logger_options.xml](/saleyn/utx
 
 ## Disk File Backend Options ##
 
-(TODO)
+These options may be configured inside the `logger.file` node:
+```
+logger {
+  file {
+    ...
+  }
+}
+```
 
 ## Syslog Backend Options ##
 
-(TODO)
+These options may be configured inside the `logger.syslog` node:
+```
+logger {
+  syslog {
+    ...
+  }
+}
+```
+
 
 ## Console Backend Options ##
 
-(TODO)
+These options may be configured inside the `logger.console` node:
+```
+logger {
+  console {
+    ...
+  }
+}
+```
+
