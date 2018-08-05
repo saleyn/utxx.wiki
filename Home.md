@@ -4,3 +4,4 @@ The following list is incomplete and includes only references to documented wiki
 
 * [Reflectable Enums](/saleyn/utxx/wiki/Reflectable-Enums)
 * [SCON File Format](/saleyn/utxx/wiki/SCON-File-Format)
+* [Logging Framework](/saleyn/utxx/wiki/Logging-Framework)
