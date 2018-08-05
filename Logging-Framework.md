@@ -18,6 +18,22 @@ Add the following include:
 #include <utxx/logger.hpp>
 ```
 
+In your `main()` function initialize the logger by providing it a configuration file:
+```c++
+int main(int argc, char* argv[])
+{
+    ...
+    const char* cfg = argv[1];
+    logger&     log = logger::instance();
+    log.init(argv);
+
+    ...
+
+    log.finalize();
+    return 0;
+}
+```
+
 In your code using the `UTXX_LOG_*(Fmt, ...)` macros to write messages to the logger:
 ```c++
 UTXX_LOG_DEBUG("This is message#%d\n", 10);
