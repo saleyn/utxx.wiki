@@ -42,10 +42,44 @@ UTXX_CLOG(ERROR, "main-loop") << "This is an error #" << 10 << " and bool "
 
 ## Log Options ##
 
-|Option|Type   |Default|Description   |
-|------|-------|-------|--------------|
-|logger.show-location|bool|false|When true the log entries contain File:Line|
-|   |   |   |   |   |
+The following option may be configured inside the logger node:
+```
+logger {
+   ...
+}
+```
+The full configuration schema is defined in the [logger_options.xml](/saleyn/utxx/blob/master/include/utxx/logger/logger_options.xml) file.
+
+|Option                |Type|Default|Description   |
+|----------------------|----|-------|--------------|
+|show-location         |bool|false|When true the log entries contain File:Line                      |
+|show-fun-namespaces   |int |3    |Max number of namespaces included in printing function names.    |
+|                      |    |     |* 0 - no function name is printed.                               |
+|                      |    |     |* 1 - function name is printed without namespaces.               |
+|show-category         |bool|true |When true message category is added to output lines              |
+|show-ident            |bool|false|When true logger's ident property is added to output lines       |
+|show-thread           |bool|false|When true logging thread id of a message is added to output lines|
+|ident                 |str |     |Process's identifier (can use env variables in the name)         |
+|timestamp             |str |     |Format of the timestamp (case-insensitive)                       |
+|                      |    |     | no/none/no-timestamp            - No timestamp                  |
+|                      |    |     | time                            - HH:MM:DD                      |
+|                      |    |     | time-msec                       - HH:MM:DD.sss                  |
+|                      |    |     | time-usec                       - HH:MM:DD.ssssss               |
+|                      |    |     | time-nsec                       - HH:MM:DD.sssssssss            |
+|                      |    |     | date                            - YYYYmmdd                      |
+|                      |    |     | date-time                       - YYYYmmdd-HH:MM:DD             |
+|                      |    |     | date-time-msec                  - YYYYmmdd-HH:MM:DD.sss         |
+|                      |    |     | date-time-usec                  - YYYYmmdd-HH:MM:DD.ssssss      |
+|                      |    |     | date-time-nsec                  - YYYYmmdd-HH:MM:DD.sssssssss   |
+|levels                |str |     |Mask (delimiter: ' |,;') that specifies minimum severity of messages to log (def: '')|
+|min-level-filter      |str |     |Minimum severity of messages to log (use ether this one or the 'levels' option)      |
+|                      |    |     |false/none/trace/trace{1..5}/debug/notice/info/warning/error/fatal/alert             |
+|wait-timeout-ms       |int |1000 |Wait milliseconds before checking queue of log messages                              |
+|sched-yield-us        |int |100  |Spill calling sched_yield() for this msec time before sleeping for wait-timeout-ms   |
+|silent-finish         |bool|false|When true logger doesn't write completion status to log at termination               |
+|handle-crash-signals  |bool|true |When true logger installs signal handlers (may contain one or more 'signals' nodes)  |
+|handle-crash-signals.signals|str |SIGABRT,SIGFPE,SIGILL,SIGSEGV,SIGTERM|Pipe/comma-delimitted list of signal handlers  |
+|block-signals         |bool|true |Block all signals by the logger's writing thread                                     |
 
 ## Disk File Backend Options ##
 
