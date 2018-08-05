@@ -58,7 +58,8 @@ UTXX_CLOG(ERROR, "main-loop") << "This is an error #" << 10 << " and bool "
 
 ## Log Options ##
 
-The following options may be configured inside the `logger` node:
+This backend is used for writing messages to disk file.
+The options below may be configured inside the `logger` node:
 ```
 logger {
    ...
@@ -110,7 +111,8 @@ logger {
 
 ## Syslog Backend Options ##
 
-These options may be configured inside the `logger.syslog` node:
+This backend is used for writing messages to syslog.
+The options below may be configured inside the `logger.syslog` node:
 ```
 logger {
   syslog {
@@ -118,11 +120,16 @@ logger {
   }
 }
 ```
-
+|Option                |Type|Default|Description   |
+|----------------------|----|-------|--------------|
+|levels                |str ||Pipe or comma-delim filter of severity levels (def: info,warning,error,alert,fatal)|
+|facility              |str |log-local6|Syslog facility to use (log-user, log-local{0-6}, log-daemon)            |
+|show-pid              |bool|true      |When true output includes the pid of current process                     |
 
 ## Console Backend Options ##
 
-These options may be configured inside the `logger.console` node:
+This backend is used for writing messages to console.
+The options below may be configured inside the `logger.console` node:
 ```
 logger {
   console {
@@ -130,4 +137,10 @@ logger {
   }
 }
 ```
-
+|Option                |Type|Default|Description                                                                       |
+|----------------------|----|-------|----------------------------------------------------------------------------------|
+|stdout-levels         |str ||Filter of log severity levels to print to stdout (def: notice,info,warning)              |
+|stderr-levels         |str ||Filter of log severity levels to print to stderr (def: error,fatal,alert)                |
+|min-stdout-level      |str |notice|Minimum severity of messages to log to stdout (this option overrides stdout-levels)|
+|show-location         |bool|false |Overrides logger.show-location option                                              |
+|show-ident            |bool|false |Overrides logger.show-ident option                                                 |
