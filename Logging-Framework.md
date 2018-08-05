@@ -42,7 +42,10 @@ UTXX_CLOG(ERROR, "main-loop") << "This is an error #" << 10 << " and bool "
 
 ## Log Options ##
 
-(TODO)
+|Option|Type   |Default|Description   |
+|------|-------|-------|--------------|
+|logger.show-location|bool|false|When true the log entries contain File:Line|
+|   |   |   |   |   |
 
 ## Disk File Backend Options ##
 
