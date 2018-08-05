@@ -11,18 +11,18 @@ Currently the following backends are impelemented:
 
 The framework's implementation is optimized to reduce the log writing latency of a message writer.  Since propagation of log messages to backends is happening asynchronously, there's no penalty on a message writer.
 
-##Log Options##
+## Log Options ##
 
 (TODO)
 
-##Disk File Backend Options##
+## Disk File Backend Options ##
 
 (TODO)
 
-##Syslog Backend Options##
+## Syslog Backend Options ##
 
 (TODO)
 
-##Console Backend Options##
+## Console Backend Options ##
 
 (TODO)
