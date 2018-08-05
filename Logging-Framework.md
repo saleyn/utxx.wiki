@@ -14,13 +14,11 @@ The framework's implementation is optimized to reduce the log writing latency of
 ## Using Framework ##
 
 Add the following include:
-
 ```c++
 #include <utxx/logger.hpp>
 ```
 
 In your code using the `UTXX_LOG_*(Fmt, ...)` macros to write messages to the logger:
-
 ```c++
 UTXX_LOG_DEBUG("This is message#%d\n", 10);
 UTXX_LOG_ERROR("This is an error!\n");
@@ -28,13 +26,12 @@ UTXX_LOG_ERROR("This is an error!\n");
 
 If you require to categorize your messages by providing a message category, use
 "CLOG" macros `UTXX_CLOG_*(Fmt, ...)`:
-
 ```c++
 UTXX_CLOG_DEBUG("encoder",   "This is message#%d\n", 10);
 UTXX_CLOG_ERROR("main-loop", "This is an error!\n");
 ```
-The `UTXX_LOG(Level)` and `UTXX_CLOG(Level)` logger macros allow streamed logging use:
 
+The `UTXX_LOG(Level)` and `UTXX_CLOG(Level)` logger macros allow streamed logging use:
 ```c++
 UTXX_LOG(ERROR)  << "This is an error #" << 10 << " and bool "
                  << true << ' ' << std::endl;
