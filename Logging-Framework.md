@@ -58,7 +58,6 @@ UTXX_CLOG(ERROR, "main-loop") << "This is an error #" << 10 << " and bool "
 
 ## Log Options ##
 
-This backend is used for writing messages to disk file.
 The options below may be configured inside the `logger` node:
 ```
 logger {
@@ -66,29 +65,20 @@ logger {
 }
 ```
 The full configuration schema is defined in the [logger_options.xml](/saleyn/utxx/blob/master/include/utxx/logger/logger_options.xml) file.
+Activation of a particular logger's backend is done through the "inversion of control"
+design pattern by including a section (e.g. "file", "syslog", "console", etc) in the
+`logger` configuration node.
 
-|Option                |Type|Default|Description   |
-|----------------------|----|-------|--------------|
+|Option                |Type|Default|Description                                                    |
+|----------------------|----|-------|---------------------------------------------------------------|
 |show-location         |bool|false|When true the log entries contain File:Line                      |
-|show-fun-namespaces   |int |3    |Max number of namespaces included in printing function names.    |
-|                      |    |     |* 0 - no function name is printed.                               |
-|                      |    |     |* 1 - function name is printed without namespaces.               |
+|show-fun-namespaces   |int |3    |Max number of namespaces included in printing function names <ul><li>0 - no function name is printed.</li> <li>1 - function name is printed without namespaces.</li></ul>                |
 |show-category         |bool|true |When true message category is added to output lines              |
 |show-ident            |bool|false|When true logger's ident property is added to output lines       |
 |show-thread           |bool|false|When true logging thread id of a message is added to output lines|
 |ident                 |str |     |Process's identifier (can use env variables in the name)         |
-|timestamp             |str |     |Format of the timestamp (case-insensitive)                       |
-|                      |    |     | no/none/no-timestamp            - No timestamp                  |
-|                      |    |     | time                            - HH:MM:DD                      |
-|                      |    |     | time-msec                       - HH:MM:DD.sss                  |
-|                      |    |     | time-usec                       - HH:MM:DD.ssssss               |
-|                      |    |     | time-nsec                       - HH:MM:DD.sssssssss            |
-|                      |    |     | date                            - YYYYmmdd                      |
-|                      |    |     | date-time                       - YYYYmmdd-HH:MM:DD             |
-|                      |    |     | date-time-msec                  - YYYYmmdd-HH:MM:DD.sss         |
-|                      |    |     | date-time-usec                  - YYYYmmdd-HH:MM:DD.ssssss      |
-|                      |    |     | date-time-nsec                  - YYYYmmdd-HH:MM:DD.sssssssss   |
-|levels                |str |     |Mask (delimiter: ' |,;') that specifies minimum severity of messages to log (def: '')|
+|timestamp             |str |     |Format of the timestamp (case-insensitive) <dl><dt>no/none/no-timestamp</dt><dd>No timestamp</dd> <dt>time</dt><dd>HH:MM:DD</dd> <dt>time-msec</dt><dd>HH:MM:DD.sss</dd> <dt>time-usec</dt><dd>HH:MM:DD.ssssss</dd> <dt>time-nsec</dt><dd>HH:MM:DD.sssssssss</dd> <dt>date</dt><dd>YYYYmmdd</dd> <dt>date-time</dt><dd>YYYYmmdd-HH:MM:DD</dd> <dt>date-time-msec</dt><dd>YYYYmmdd-HH:MM:DD.sss</dd> <dt>date-time-usec</dt><dd>YYYYmmdd-HH:MM:DD.ssssss</dd> <dt>date-time-nsec</dt><dd>YYYYmmdd-HH:MM:DD.sssssssss</dd></dl> |
+|levels                |str |     |Mask (delimiter: ' \|,;') that specifies minimum severity of messages to log (def: '')|
 |min-level-filter      |str |     |Minimum severity of messages to log (use ether this one or the 'levels' option)      |
 |                      |    |     |false/none/trace/trace{1..5}/debug/notice/info/warning/error/fatal/alert             |
 |wait-timeout-ms       |int |1000 |Wait milliseconds before checking queue of log messages                              |
@@ -100,6 +90,7 @@ The full configuration schema is defined in the [logger_options.xml](/saleyn/utx
 
 ## Disk File Backend Options ##
 
+This backend is used for writing messages to disk file.
 These options may be configured inside the `logger.file` node:
 ```
 logger {
@@ -108,6 +99,20 @@ logger {
   }
 }
 ```
+|Option                |Type|Default|Description                                                                 |
+|----------------------|----|-------|----------------------------------------------------------------------------|
+|filename              |str |       |Filename of a log file (can use env vars and strftime formatting)           |
+|append                |bool|true   |If true the log file is open in the appending mode, otherwise it's truncated|
+|mode                  |int |0644   |Octal file access mask                                                      |
+|symlink               |str |       |Name of the symlink to be created to current log file                       |
+|levels                |str |       |Filter of log severity levels to be saved. Delimiter: ' \|,;'. Def: info\|warning\|error\|alert\|fatal.|
+|show-location         |bool|false  |Overrides logger.show-location option                                       |
+|show-ident            |bool|false  |Overrides logger.show-ident option                                          |
+|no-header             |bool|false  |When enabled, no field definition header is written to file at startup      |
+|split-size            |int |0      |If greater than 0 describes the split size in bytes for log file            |
+|split-parts           |int |0      |If greater than 0, only that many files will be created. Oldest part is erased.|
+|split-order           |str |last   |Order of split file parts <dl><dt>first</dt><dd>Current file is first (i.e. has '1' in its suffix)</dd> <dt>last</dt><dd>Current file is last  (has greatest value in its suffix)</dd><dt>rotate</dt><dd>File suffix is rotated from 1 to the value of split-parts</dd></dl>|
+|split-delim           |char|'_'    |Delimiting char used before the part number in a file name (e.g. 'output_5.log')|
 
 ## Syslog Backend Options ##
 
