@@ -99,6 +99,12 @@ logger {
   }
 }
 ```
+Upon startup the current log file part is determined by:
+
+1. If the symlink exists, its unlerlying file is considered to be the current log file name.
+2. Otherwise the name is chosen among all file parts present on disk choosing the one with latest modified timestamp.
+
+
 |Option                |Type|Default|Description                                                                 |
 |----------------------|----|-------|----------------------------------------------------------------------------|
 |filename              |str |       |Filename of a log file (can use env vars and strftime formatting)           |
@@ -110,8 +116,8 @@ logger {
 |show-ident            |bool|false  |Overrides logger.show-ident option                                          |
 |no-header             |bool|false  |When enabled, no field definition header is written to file at startup      |
 |split-size            |int |0      |If greater than 0 describes the split size in bytes for log file            |
-|split-parts           |int |0      |If greater than 0, only that many files will be created. Oldest part is erased.|
-|split-order           |str |last   |Order of split file parts <dl><dt>first</dt><dd>Current file is first (i.e. has '1' in its suffix)</dd> <dt>last</dt><dd>Current file is last  (has greatest value in its suffix)</dd><dt>rotate</dt><dd>File suffix is rotated from 1 to the value of split-parts</dd></dl>|
+|split-parts           |int |0      |If greater than 0, defines max number of file parts allowed. If not specified, the files keep on getting created indefinitely.  Otherwise, the oldest part (determined by file.split-order) gets deleted.|
+|split-order           |str |last   |Order of split file parts <dl><dt>first</dt><dd>The current log file is always the minimum log file part found on disk at startup up to #1. If no log file is found, the current log file is #1. Older log file parts are renamed such that #2 becomes #3, and so on, and the number equal to "split-parts"+1 gets deleted.</dd> <dt>last</dt><dd>Current file is last, having the greatest value in its suffix (i.e. if "split-parts=10", and symlink option is given, the symlynk will always point to the largest file part up to #10, which will be the current log file). Older log file parts are renamed such that #9 becomes #8, and so on, and #1 gets deleted.</dd><dt>rotate</dt><dd>File names are rotated from #1 to "split-parts". The "split-parts" is a required option in this case.</dd></dl>|
 |split-delim           |char|'_'    |Delimiting char used before the part number in a file name (e.g. 'output_5.log')|
 
 ## Syslog Backend Options ##
