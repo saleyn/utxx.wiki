@@ -27,11 +27,11 @@ int main(int argc, char* argv[])
     ...
     const char* cfg = argv[1];
     logger&     log = logger::instance();
-    log.init(argv);
+    log.init(argv);  // Initialize the logger
 
     ...
 
-    log.finalize();
+    log.finalize();  // Finalize the logger's thread and commit all unwritten data to disk
     return 0;
 }
 ```
