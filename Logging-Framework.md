@@ -11,6 +11,8 @@ Currently the following backends are impelemented:
 
 The framework's implementation is optimized to reduce the log writing latency of a message writer.  Since propagation of log messages to backends is happening asynchronously, there's no penalty on a message writer.
 
+The timestamps included in log messages that are passed to back-ends for logging may appear non-contiguous in multi-threaded applications.  As the result, the log output may have log lines that seem to be out of order.  This is normal, because a timestamp represents the point in time when an event was generated rather than when it was logged, and during the funneling of events through the consuming thread of the logger the multi-threaded message enqueing cannot guarantee the ordering of processed events from different threads.  The only guarantee is that messages logged from any given thread are always ordered by timestamp.
+
 ## Using Framework ##
 
 Add the following include:
@@ -75,7 +77,7 @@ design pattern by including a section (e.g. "file", "syslog", "console", etc) in
 |show-fun-namespaces   |int |3    |Max number of namespaces included in printing function names <ul><li>0 - no function name is printed.</li> <li>1 - function name is printed without namespaces.</li></ul>                |
 |show-category         |bool|true |When true message category is added to output lines              |
 |show-ident            |bool|false|When true logger's ident property is added to output lines       |
-|show-thread           |bool|false|When true logging thread id of a message is added to output lines|
+|show-thread           |str |false|Add logging thread id (numeric or symbolic) to output. Values: false[='none'],true[='name'],none,id,name. Symbolic name is obtained through call to 'pthread_getname_np()'|
 |ident                 |str |     |Process's identifier (can use env variables in the name)         |
 |timestamp             |str |     |Format of the timestamp (case-insensitive) <dl><dt>no/none/no-timestamp</dt><dd>No timestamp</dd> <dt>time</dt><dd>HH:MM:DD</dd> <dt>time-msec</dt><dd>HH:MM:DD.sss</dd> <dt>time-usec</dt><dd>HH:MM:DD.ssssss</dd> <dt>time-nsec</dt><dd>HH:MM:DD.sssssssss</dd> <dt>date</dt><dd>YYYYmmdd</dd> <dt>date-time</dt><dd>YYYYmmdd-HH:MM:DD</dd> <dt>date-time-msec</dt><dd>YYYYmmdd-HH:MM:DD.sss</dd> <dt>date-time-usec</dt><dd>YYYYmmdd-HH:MM:DD.ssssss</dd> <dt>date-time-nsec</dt><dd>YYYYmmdd-HH:MM:DD.sssssssss</dd></dl> |
 |levels                |str |     |Mask (delimiter: ' \|,;') that specifies minimum severity of messages to log (def: '')|
