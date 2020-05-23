@@ -17,6 +17,8 @@ Asynchronous message logging backend is pretty efficient, and guarantees that on
 
 Logged messages include source code information, optionally including demangled caller's function name.
 
+Crash reports can also be automatically written to the log file.
+
 ## Using Framework ##
 
 Add the following include:
