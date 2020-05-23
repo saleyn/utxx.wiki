@@ -81,10 +81,10 @@ design pattern by including a section (e.g. "file", "syslog", "console", etc) in
 |ident                 |str |     |Process's identifier (can use env variables in the name)         |
 |timestamp             |str |     |Format of the timestamp (case-insensitive) <dl><dt>no/none/no-timestamp</dt><dd>No timestamp</dd> <dt>time</dt><dd>HH:MM:SS</dd> <dt>time-msec</dt><dd>HH:MM:SS.ttt</dd> <dt>time-usec</dt><dd>HH:MM:SS.tttttt</dd> <dt>time-nsec</dt><dd>HH:MM:SS.ttttttttt</dd> <dt>date</dt><dd>YYYYmmdd</dd> <dt>date-time</dt><dd>YYYYmmdd-HH:MM:SS</dd> <dt>date-time-msec</dt><dd>YYYYmmdd-HH:MM:SS.ttt</dd> <dt>date-time-usec</dt><dd>YYYYmmdd-HH:MM:SS.tttttt</dd> <dt>date-time-nsec</dt><dd>YYYYmmdd-HH:MM:SS.ttttttttt</dd></dl> |
 |levels                |str |     |Mask (delimiter: ' \|,;') that specifies minimum severity of messages to log (def: '')|
-|min-level-filter      |str |     |Minimum severity of messages to log (use ether this one or the 'levels' option)      |
-|                      |    |     |false/none/trace/trace{1..5}/debug/notice/info/warning/error/fatal/alert             |
+|min-level-filter      |str |     |Minimum severity of messages to log (use ether this one or the 'levels' option)
+false/none/trace/trace{1..5}/debug/notice/info/warning/error/fatal/alert             |
 |wait-timeout-ms       |int |1000 |Wait milliseconds before checking queue of log messages                              |
-|sched-yield-us        |int |100  |Spill calling sched_yield() for this msec time before sleeping for wait-timeout-ms   |
+|sched-yield-us        |int |100  |Spin calling sched_yield() for this msec time before sleeping for wait-timeout-ms    |
 |silent-finish         |bool|false|When true logger doesn't write completion status to log at termination               |
 |handle-crash-signals  |bool|true |When true logger installs signal handlers (may contain one or more 'signals' nodes)  |
 |handle-crash-signals.signals|str ||Pipe/comma-delimitted list of signal handlers (def: SIGABRT,SIGFPE,SIGILL,SIGSEGV,SIGTERM) |
