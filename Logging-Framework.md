@@ -13,6 +13,10 @@ The framework's implementation is optimized to reduce the log writing latency of
 
 The timestamps included in log messages that are passed to back-ends for logging may appear non-contiguous in multi-threaded applications.  As the result, the log output may have log lines that seem to be out of order.  This is normal, because a timestamp represents the point in time when an event was generated rather than when it was logged, and during the funneling of events through the consuming thread of the logger the multi-threaded message enqueing cannot guarantee the ordering of processed events from different threads.  The only guarantee is that messages logged from any given thread are always ordered by timestamp.
 
+Asynchronous message logging backend is pretty efficient, and guarantees that only minimum work is done in the caller's context. All message passing is lock-free.
+
+Logged messages include source code information, optionally including demangled caller's function name.
+
 ## Using Framework ##
 
 Add the following include:
