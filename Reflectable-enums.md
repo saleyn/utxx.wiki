@@ -82,7 +82,7 @@ symbolic value of the enum member:
 UTXX_ENUM(MyEnumT,
    (char,           // This is enum storage type
     UNDEFINED,      // The "name" of the first (i.e. "undefined") item
-    -1,             // "initial" enum value for "UNDEFINED" value
+    -1              // "initial" enum value for "UNDEFINED" value
    ),
    (Apple, "Gala"), // An item can optionally have an associated string value
    Pear,            // String value defaults to item's name (i.e. "Pear")
@@ -93,7 +93,7 @@ UTXX_ENUM(MyEnumT,
 UTXX_ENUM(MyEnumT,
    (char,           // This is enum storage type
     UNDEFINED,      // The "name" of the first (i.e. "undefined") item
-    -1,             // "initial" enum value for "UNDEFINED" value
+    -1              // "initial" enum value for "UNDEFINED" value
    ),
    (Apple, "Gala")  // An item can optionally have an associated string value
    (Pear)           // String value defaults to item's name (i.e. "Pear")
