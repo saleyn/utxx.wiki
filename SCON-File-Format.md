@@ -138,7 +138,7 @@ test {
 utxx::config_tree cfg;
 utxx::read_config("/path/to/file.config", cfg);
 ```
-The example above reads ``"/path/to/file.config"`` and parses it into the configuration object ``cfg``. Note that the parser identifies the format of the file by its extension, and can understand the SCON (``"*.scon|*.config|*.conf|*.cfg"``), XML (``"*.xml"``), and INI (``"*.ini"``) file formats. ``utxx::config_tree`` class is derived from ``boost::property_tree``, so the XML and INI parsing is natively done by that implementation.
+The example above reads ``"/path/to/file.config"`` and parses it into the configuration object ``cfg``. Note that the parser identifies the format of the file by its extension, and can understand the SCON (``"*.scon|*.config|*.conf|*.cfg"``), XML (``"*.xml"``), and INI (``"*.ini"``) file formats. ``utxx::config_tree`` class is derived from ``boost::property_tree``, so the XML and INI parsing is natively done by that implementation, whereas SCON grammar parsing is implemented by utxx.
 
 You can also construct the tree from a stream:
 ```
