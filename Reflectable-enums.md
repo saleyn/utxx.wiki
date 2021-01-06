@@ -123,15 +123,24 @@ std::cout << "Value: " << v.value()     << std::endl;    // Out: Fuji
 
 ### Reflectable Enum With Assigned Values ###
 
-In addition to the ``UTXX_ENUM`` the utxx library provides a ``UTXX_ENUMV``
-macro in the ``utxx/enumv.hpp`` header file.  This macro allows to define a reflectable
-enum that has custom values assigned to its members:
+In addition to the ``UTXX_ENUM`` the utxx library provides two more macros ``UTXX_ENUMV``
+and ``UTXX_ENUMU`` in the ``utxx/enumv.hpp`` and ``utxx/enumu.hpp`` header files respectively.
+These macros allow to define a reflectable enum that has custom values assigned to its members:
 
 ``UTXX_ENUMV(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));``
+``UTXX_ENUMU(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));``
 
-is semantically equivalent to:
+which is semantically equivalent to:
 
 ``enum class SomeEnum : char {UNDEFINED = ' ', A = 'x', B = 'y', C};``
+
+The difference between ``UTXX_ENUMV`` and ``UTXX_ENUMU`` is that the later restricts the
+enum values to be unique (e.g. ``enum EnumU { A = 1, B = 2 };``), whereas the former permits
+the use of non-unique values (e.g. ``enum EnumV { A = 1, B = 1 };``).
+
+``UTXX_ENUMU`` is more efficient for enum name lookups by value (i.e. ``SomeEnum.name()``) than
+``UTXX_ENUMV`` because the later uses a map for looking up the name rather than a switch
+statement used by ``UTXX_ENUMU``.
 
 It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
 The `Type` parameter accepts one of three forms:
