@@ -9,11 +9,12 @@ is semantically equivalent to:
 ```enum class SomeEnum : Type {UNDEFINED = 0, A, B, C};```
 
 It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
-The `Type` parameter accepts one of three forms:
+The `Type` parameter accepts one of four forms:
 
 * `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
-* `(ValueType, InitValue)` (the undefined member is called `UNDEFINED` = InitValue)
-* `(ValueType, UndefinedName, InitValue)`
+* `(ValueType, UndefValue)` (the undefined member is called `UNDEFINED` = UndefValue)
+* `(ValueType, UndefName, UndefValue)` (the undefined member is `UndefName = UndefValue`)
+* `(ValueType, UndefName, UndefValue, InitValue)` (same as above, and the first member's value is InitValue)
 
 **Limitations:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
@@ -22,7 +23,7 @@ operator in the definition body of the macro. If you require value assignments, 
 ``UTXX_ENUM(MyEnumT, A = 0, B, C);`` will still be able to compile, but
 ``MyEnumT::to_string(MyEnumT::A)`` will return ``"A = 0"`` instead of ``"A"``.
 > * The number of items in the enumerator cannot exceed 64. This is the limitation of the
-BOOST preprocessor macros.
+BOOST preprocessor macros.  If you need to define up to 256 items, use `UTXX_ENUMZ()`.
 
 **Example:**
 ```c++
@@ -59,6 +60,14 @@ UTXX_ENUM
 // enum MyEnum3 : int { Nil = -1, ValueA, ValueB, ValueC }
 UTXX_ENUM
 (MyEnum3, (int, Nil, -1),
+    ValueA,
+    ValueB,
+    ValueC
+);
+```
+// enum MyEnum4 : int { Nil = -1, ValueA = 5, ValueB, ValueC }
+UTXX_ENUM
+(MyEnum3, (int, Nil, -1, 5),
     ValueA,
     ValueB,
     ValueC
