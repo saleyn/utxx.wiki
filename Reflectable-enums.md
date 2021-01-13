@@ -67,7 +67,7 @@ UTXX_ENUM
 
 // enum MyEnum4 : int { Nil = -1, ValueA = 5, ValueB, ValueC }
 UTXX_ENUM
-(MyEnum3, (int, Nil, -1, 5),
+(MyEnum4, (int, Nil, -1, 5),
     ValueA,
     ValueB,
     ValueC
