@@ -8,13 +8,15 @@ is semantically equivalent to:
 
 ```enum class SomeEnum : Type {UNDEFINED = 0, A, B, C};```
 
-It is possible to customize the name of the `UNDEFINED` member, as well as its initial value.
-The `Type` parameter accepts one of four forms:
+It is possible to customize the name of the `UNDEFINED` value, as well as its initial value.
+The `Type` parameter accepts one of five forms:
 
-* `ValueType` (interpreted as-is, the undefined member, is called `UNDEFINED` with value 0)
-* `(ValueType, UndefValue)` (the undefined member is called `UNDEFINED` = UndefValue)
-* `(ValueType, UndefName, UndefValue)` (the undefined member is `UndefName = UndefValue`)
-* `(ValueType, UndefName, UndefValue, InitValue)` (same as above, and the first member's value is InitValue)
+* `Type` (interpreted as-is, the default value, is called `UNDEFINED` with value 0)
+* `(Type, UndefValue)` (the default value is called `UNDEFINED` = UndefValue)
+* `(Type, UndefName, DefValue)` (the undefined/default value is `UndefName = DefValue`)
+* `(Type, UndefName, DefValue, FirstValue)` (same as above, and the first value is `FirstValue`)
+* `(Type, UndefName, DefValue, FirstValue, Explicit)` (same as above, and boolean `Explicit`
+(default=true) enforces explicit conversion from `Type`)
 
 **Limitations:**
 > * Enumerations defined using ``UTXX_ENUM`` cannot have values assigned to them with '='
@@ -174,8 +176,9 @@ UTXX_ENUMV(MyEnum,
 std::cout << MyEnum() << std::endl;      // Prints: UNDEFINED
 
 MyEnum val = MyEnum::Apple;
-std::cout << "Val: " << val << std::endl;                         // Prints: Fuji
-std::cout << "Val: " << MyEnum::from_string("Pear") << std::endl; // Prints: Pear
+std::cout << "Val: " << val << std::endl;                             // Val: Fuji
+std::cout << "Val: " << MyEnum::from_name("Pear")       << std::endl; // Val: y
+std::cout << "Val: " << MyEnum::from_string("y").name() << std::endl; // Val: Pear
 
 // Iterate over all enum values of MyEnum:
 MyEnum::for_each([](MyEnum a)
