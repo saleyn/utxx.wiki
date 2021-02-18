@@ -138,8 +138,10 @@ In addition to the ``UTXX_ENUM`` the utxx library provides two more macros ``UTX
 and ``UTXX_ENUMU`` in the ``utxx/enumv.hpp`` and ``utxx/enumu.hpp`` header files respectively.
 These macros allow to define a reflectable enum that has custom values assigned to its members:
 
-``UTXX_ENUMV(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));``
-``UTXX_ENUMU(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));``
+```
+UTXX_ENUMV(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));
+UTXX_ENUMU(SomeEnum, Type, (A, 'x', "Apple") (B, 'y') (C));
+```
 
 which is semantically equivalent to:
 
